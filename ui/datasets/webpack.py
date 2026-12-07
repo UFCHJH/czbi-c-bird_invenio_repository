@@ -8,11 +8,9 @@ theme = WebpackThemeBundle(
         "semantic-ui": dict(
             entry={
                 "datasets_search": "./js/datasets/search/index.js",
-                "datasets_deposit_form": "./js/datasets/forms/index.js",
-                "datasets_record_detail": "./js/datasets/details/index.js"
+                "datasets_deposit_form": "./js/datasets/forms/index.js"
             },
             dependencies={
-                "@ufchjh/czbi-ui_lib": "1.3.0"
             },
             devDependencies={},
             aliases={

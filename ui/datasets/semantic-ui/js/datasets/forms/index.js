@@ -7,7 +7,6 @@ import {
   CCMMDepositRecordSerializer,
   CCMMSections,
 } from "@js/ccmm_invenio/forms";
-import { ImageAcquisitionSection, SamplePreparationSection, SpecimenSection } from "./CBirdSections";
 
 
 const { rootEl, config, ...rest } = parseFormAppConfig();
@@ -15,6 +14,18 @@ const recordSerializer = new CCMMDepositRecordSerializer(
   config.default_locale,
   config.custom_fields.vocabularies,
 );
+
+
+// const debugRecordSerializer = {
+//   serialize: (record) => {
+//     console.log("Record data before serialization:", record);
+//     return recordSerializer.serialize(record);
+//   },
+//   deserialize: recordSerializer.deserialize.bind(recordSerializer),
+//   deserializeErrors: recordSerializer.deserializeErrors.bind(
+//     recordSerializer,
+//   ),
+// };
 
 const parametrizeEDTFSingleDatePicker = parametrize(EDTFSingleDatePicker, {
   customInputProps: { width: 16 },
@@ -27,9 +38,6 @@ export const componentOverrides = {
 
 const sections = [
   ...CCMMSections,
-  ImageAcquisitionSection,
-  SamplePreparationSection,
-  SpecimenSection,
 ]
 
 ReactDOM.render(
