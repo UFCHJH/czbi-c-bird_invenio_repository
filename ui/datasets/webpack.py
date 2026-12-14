@@ -12,7 +12,7 @@ theme = WebpackThemeBundle(
                 "datasets_record_detail": "./js/datasets/details/index.js"
             },
             dependencies={
-                "@ufchjh/czbi-ui_lib": "1.3.0"
+                "@ufchjh/czbi-ui_lib": "1.3.2"
             },
             devDependencies={},
             aliases={

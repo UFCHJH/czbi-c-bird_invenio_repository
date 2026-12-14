@@ -33,3 +33,22 @@ Main Content (from invenio_app_rdm/frontpage.html):
 Note: All blocks support {{ super() }} to preserve parent content.
 Control intro section visibility with THEME_SHOW_FRONTPAGE_INTRO_SECTION config.
 #}
+
+
+{%- block bottom_section %}
+<section>
+  <div style="display:flex;justify-content: center;">
+    <a href="https://www.eosc.cz/en">
+      <img src="{{ url_for('static', filename='images/eu-msmt_en_barevne.png') }}" alt="EU and MŠMT Logos" height="90">
+    </a>
+    <a href="https://www.eosc.cz/en">
+      <img src="{{ url_for('static', filename='images/eosc.png') }}" alt="EOSC CZ Logo" height="90">
+    </a>
+  </div>
+
+  <p class="centered rel-mt-3">
+  This project output was developed with financial contributions from the <a href="https://www.eosc.cz/projekty/narodni-podpora-pro-eosc">EOSC CZ</a> initiative throught the project <b>National Repository Platform for Research Data</b> (CZ.02.01.01/00/23_014/0008787) funded by Programme Johannes Amos Comenius (P JAC) of the Ministry of Education, Youth and Sports of the Czech Republic (MEYS).
+  </p>
+
+</section>
+{%- endblock bottom_section %}
