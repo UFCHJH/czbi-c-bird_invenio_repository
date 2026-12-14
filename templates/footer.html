@@ -20,14 +20,15 @@ You can override any of these blocks to customize the footer.
 
 
 {%- block footer_top_left %}
-<p class="margin-small">
-  <span class="ui small inverted header">E-mail:&nbsp;</span>
-  <i class="envelope icon"></i>
-  <a href="mailto:tbo">TBO</a>
-</p>
+<section>
+  <p class="margin-small">
+    <span class="ui small inverted header">E-mail:&nbsp;</span>
+    <i class="envelope icon"></i>
+    <a href="mailto:tbo">TBO</a>
+  </p>
 
-<p className="text-sm text-green-50/80">
-  © 2026 Czech BIRD. All rights reserved.
-</p>
-
+  <p className="text-sm text-green-50/80">
+    <small class="p-0 m-0">© {{ now.year }} <strong>·</strong> Czech BIRD. All rights reserved. <strong>·</strong> {{ _("Version") }}: {{ config.DEPLOYMENT_VERSION }}</small>
+  </p>
+</section>
 {%- endblock footer_top_left -%}

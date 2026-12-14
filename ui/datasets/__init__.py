@@ -1,15 +1,3 @@
-from oarepo_ui.resources import BabelComponent
-from oarepo_ui.resources.components import (
-    # AllowedCommunitiesComponent,
-    AllowedHtmlTagsComponent,
-    EmptyRecordAccessComponent,
-    FilesComponent,
-    FilesLockedComponent,
-    FilesQuotaAndTransferComponent,
-    RecordRestrictionComponent,
-    PermissionsComponent,
-)
-from oarepo_ui.resources.components.custom_fields import CustomFieldsComponent
 from ccmm_invenio.ui.config import CCMMRecordsUIResourceConfig
 from ccmm_invenio.ui.resource import CCMMRecordsUIResource
 from oarepo_ui.utils import can_view_deposit_page
@@ -18,10 +6,7 @@ from invenio_i18n import lazy_gettext as _
 from oarepo_ui.overrides import UIComponent
 from oarepo_ui.overrides.components import UIComponentImportMode
 from oarepo_ui.proxies import current_oarepo_ui
-from oarepo_rdm.ui.components import (
-    CommunitiesMembershipsComponent,
-    RDMVocabularyOptionsComponent,
-)
+
 
 class DatasetsUIResourceConfig(CCMMRecordsUIResourceConfig):
     template_folder = "templates"
@@ -36,28 +21,8 @@ class DatasetsUIResourceConfig(CCMMRecordsUIResourceConfig):
     )
 
     components = [
-        AllowedHtmlTagsComponent,
-        BabelComponent,
-        PermissionsComponent,
-        FilesComponent,
-        # AllowedCommunitiesComponent,
-        CustomFieldsComponent,
-        RecordRestrictionComponent,
-        EmptyRecordAccessComponent,
-        FilesLockedComponent,
-        FilesQuotaAndTransferComponent,
+        *CCMMRecordsUIResourceConfig.components,
     ]
-
-    try:
-        from oarepo_rdm.ui.components import (
-            CommunitiesMembershipsComponent,
-            RDMVocabularyOptionsComponent
-        )
-        components.append(RDMVocabularyOptionsComponent)
-        components.append(CommunitiesMembershipsComponent)
-    except ImportError:
-        pass
-    
 
     application_id = "datasets"
 
