@@ -40,6 +40,12 @@ module-name = [
     "models",
 ]
 
+[tool.uv]
+override-dependencies = [
+  "citeproc-py==0.10.7",
+  "commonmeta-py>=0.323"
+]
+
 [build-system]
 requires = [
     "uv_build>=0.8.7,<0.9.0",
